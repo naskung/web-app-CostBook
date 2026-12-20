@@ -25,5 +25,10 @@ void main() {
       expect(const BarcodeProductModel(code: '1', name: 'น้ำ', quantity: '1 L').details, '1 L');
       expect(const BarcodeProductModel(code: '1', name: 'น้ำ').details, '');
     });
+
+    test('source: ไม่ส่งมา = Open Food Facts / web = ค้นจากเว็บ (ต้องเตือนให้ตรวจ)', () {
+      expect(BarcodeProductModel.fromJson({'code': '1', 'name': 'น้ำ'}).isFromWeb, isFalse);
+      expect(BarcodeProductModel.fromJson({'code': '1', 'name': 'น้ำ', 'source': 'web'}).isFromWeb, isTrue);
+    });
   });
 }

@@ -853,9 +853,9 @@
   "error.quotation_item_invalid": "รายการสินค้าไม่ถูกต้อง (จำนวนต้องมากกว่า 0)",
   "error.quotation_discount_invalid": "ส่วนลดต้องไม่ติดลบ และไม่เกินรวมราคาสินค้า",
   "error.quotation_already_cancelled": "ใบนี้ถูกยกเลิกไปแล้ว",
-  "product.barcode_searching": "กำลังหาชื่อสินค้าจากบาร์โค้ด...",
+  "product.barcode_searching": "กำลังหาชื่อสินค้าจากบาร์โค้ด (ฐานข้อมูลฟรี → ค้นเว็บ)...",
   "product.barcode_found": "ใส่ชื่อสินค้าจากบาร์โค้ดให้แล้ว (Open Food Facts) ตรวจให้ถูกก่อนบันทึก",
-  "error.barcode_not_found": "ไม่พบสินค้านี้ในฐานข้อมูลฟรี กรอกชื่อเองได้เลย",
+  "error.barcode_not_found": "หาชื่อสินค้าจากบาร์โค้ดนี้ไม่เจอ กรอกชื่อเองได้เลย",
   "error.barcode_lookup_failed": "หาข้อมูลจากบาร์โค้ดไม่ได้ตอนนี้ กรอกชื่อเองได้เลย",
   "error.barcode_invalid": "ไม่ใช่เลขบาร์โค้ดสากล",
   "product.out_of_stock": "หมดแล้ว",
@@ -878,5 +878,11 @@
   "install.guide_mac_safari_title": "Mac (Safari)",
   "install.guide_mac_safari_steps": "1. เมนู \"ไฟล์\" (File) ด้านบน\n2. เลือก \"เพิ่มไปยัง Dock\" (Add to Dock)\n3. กด \"เพิ่ม\" — ต้องเป็น macOS Sonoma 14 ขึ้นไป",
   "install.guide_firefox_title": "Firefox บนคอม",
-  "install.guide_firefox_steps": "Firefox บนคอมยังเพิ่มเป็นแอปไม่ได้\n1. เปิดลิงก์เดียวกันนี้ใน Chrome หรือ Edge แล้วทำตามวิธีของคอม\n2. หรือกด Ctrl+D (Mac: ⌘D) เก็บเป็นบุ๊กมาร์กไว้"
+  "install.guide_firefox_steps": "Firefox บนคอมยังเพิ่มเป็นแอปไม่ได้\n1. เปิดลิงก์เดียวกันนี้ใน Chrome หรือ Edge แล้วทำตามวิธีของคอม\n2. หรือกด Ctrl+D (Mac: ⌘D) เก็บเป็นบุ๊กมาร์กไว้",
+  "product.barcode_found_web": "ใส่ชื่อสินค้าที่ค้นเจอจากเว็บให้แล้ว (AI อ่านจากหน้าเว็บ) ตรวจให้ตรงกับสินค้าก่อนบันทึก",
+  "product.shop_code_create": "สร้างบาร์โค้ดของร้าน",
+  "product.shop_code_note": "บาร์โค้ดของร้าน (ขึ้นต้นด้วย 2) ใช้ได้เฉพาะในร้านนี้ ไม่ซ้ำกับบาร์โค้ดสินค้าทั่วไป — บันทึกแล้วพิมพ์ป้ายได้ที่ปุ่ม ⋮ ของสินค้า → พิมพ์บาร์โค้ด",
+  "product.barcode_print": "พิมพ์บาร์โค้ด",
+  "product.barcode_print_title": "พิมพ์ป้ายบาร์โค้ด",
+  "product.barcode_print_hint": "A4 1 แผ่นได้ {count} ดวง พิมพ์บนกระดาษสติกเกอร์ A4 หรือกระดาษธรรมดาแล้วตัดตามเส้น ติดที่สินค้า → ตอนขายสแกนได้เลย"
 }

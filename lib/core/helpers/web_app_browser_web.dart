@@ -14,8 +14,8 @@ external JSPromise<JSBoolean> _prompt();
 @JS('costbookWebApp.browser')
 external String _browser();
 
-@JS('costbookWebApp.setIcons')
-external void _setIcons(String faviconUrl, String appleIconUrl);
+@JS('costbookWebApp.setFavicon')
+external void _setFavicon(String faviconUrl);
 
 bool isInstalled() => _isInstalled();
 
@@ -25,4 +25,4 @@ Future<bool> prompt() async => (await _prompt().toDart).toDart;
 
 String browserName() => _browser();
 
-void setIcons(String faviconUrl, String appleIconUrl) => _setIcons(faviconUrl, appleIconUrl);
+void setFavicon(String faviconUrl) => _setFavicon(faviconUrl);

@@ -18,6 +18,7 @@
 | stock | ประวัติสต็อก (รับเข้า / เบิกออก / ขาย) + กล่องรับเข้า / เบิกออกที่หน้าสินค้าใช้ร่วม | `/stock` |
 | transaction | บันทึกรายรับ-รายจ่าย แยกหมวด และสรุปรายเดือน | `/transactions` |
 | invoice | สร้างใบกำกับภาษี คิด VAT 7% พิมพ์ / ดาวน์โหลด PDF | `/invoices` |
+| product (บาร์โค้ดของร้าน) | สินค้าที่ร้านทำเอง ไม่มีบาร์โค้ด: ฟอร์มสินค้า ช่องรหัสว่าง → ปุ่ม "สร้างบาร์โค้ดของร้าน" (`BarcodeUtil.newShopCode` = EAN-13 ขึ้นต้น `20` + สุ่ม 10 หลัก + หลักตรวจสอบ — GS1 กันเลข 20-29 ให้ใช้ในร้าน ไม่ซ้ำสินค้าจริง, ไม่ไปหาชื่อจากฐานข้อมูลสากล) / เมนู ⋮ ของสินค้าที่มีรหัส → "พิมพ์บาร์โค้ด" (`BarcodeLabelDialog`): A4 ป้าย 24 ดวง (ชื่อ / แท่งบาร์โค้ด / รหัส / ราคาขาย) พิมพ์ / ดาวน์โหลด PDF ผ่าน `PdfHelper` — แท่งบาร์โค้ดวาดเองด้วย `BarcodeImage` (CustomPainter + class `Barcode` ที่ package `pdf` export มา ไม่เพิ่ม package): EAN-13 ถูกต้อง = EAN-13 / รหัสอื่น เช่น CF001 = Code 128 / รหัสภาษาไทยพิมพ์ไม่ได้ (`BarcodeUtil.canPrint`) | ฟอร์ม + เมนู ⋮ ใน `/products` |
 | product (บาร์โค้ด) | ฟอร์มสินค้า: สแกนกล้อง / เครื่องยิงบาร์โค้ด → หาชื่อ ยี่ห้อ ขนาด จาก Open Food Facts (ฟรี ผ่าน API `/barcodes/{code}`) มากรอกให้ | ฟอร์มใน `/products` |
 | เพิ่มไว้ที่หน้าจอ | แถบแนะนำบนสุดทุกหน้า + หน้าตั้งค่า "แอปบนเครื่องนี้": Chrome / Edge / Android กดติดตั้งได้เลย, iPhone / iPad / Mac Safari / Firefox บอกวิธีทีละขั้น — ไอคอน / favicon = โลโก้ร้าน (ไม่มี = ไอคอน CostBook) | ทุกหน้า |
 | quotation | ออกใบเสนอราคา (ยืนราคาถึงวันไหน) พิมพ์ / ดาวน์โหลด PDF — ไม่ตัดสต็อก ไม่บันทึกรายรับ | `/quotations` |
@@ -849,12 +850,12 @@ class DialogHelper {
 
 ### แอปบนเครื่อง (เพิ่มไว้ที่หน้าจอ) + ไอคอน (ผู้ใช้ขอ 2026-11-21)
 
-- `web/index.html` มี `window.costbookWebApp` (isInstalled / canPrompt / prompt / browser / setIcons) + เก็บ `beforeinstallprompt` ไว้รอผู้ใช้กด
+- `web/index.html` มี `window.costbookWebApp` (isInstalled / canPrompt / prompt / browser / setFavicon) + เก็บ `beforeinstallprompt` ไว้รอผู้ใช้กด
 - Dart เรียกผ่าน `core/helpers/web_app_helper.dart` เท่านั้น (`dart:js_interop` อยู่ใน `web_app_browser_web.dart`, ตอน `flutter test` ใช้ `web_app_browser_stub.dart` แบบ conditional import)
 - วิธีของแต่ละเครื่อง: `InstallGuide` (core/constants) + `InstallUtil.guideFor(platform, browser)` (core/utils) → ข้อความ `install.guide_<ชื่อ>_title / _steps`
 - แถบแนะนำ `InstallSuggestion` (ใน AppShell) แสดงเมื่อ: ยังไม่ได้เปิดแบบแอป + ไม่เคยกด "ไม่ต้องแนะนำอีก" (SharedPreferences) + เปิดจาก home server (`API_URL=/api/v1` → ไอคอนใน manifest โหลดได้) — ตอนพัฒนา / ลิงก์ให้เพื่อนไม่แสดง
 - กด "เพิ่มไว้ที่หน้าจอ" (`InstallGuideDialog.start`): browser ติดตั้งให้ได้ → หน้าต่างติดตั้งของ browser / ไม่ได้ → dialog วิธีของเครื่องนี้ + วิธีเครื่องอื่น (กดเปิดดู)
-- ไอคอน: `manifest.json` ชี้ `api/v1/company/icon?size=192 / 512`, ไอคอน iPhone `?size=180`, `web/favicon.png` = ไอคอนเริ่มต้น → แอปเปิดแล้ว `WebAppHelper.showShopIcons` เปลี่ยน favicon / ไอคอน iPhone เป็นของร้าน (โหลดได้ก่อนค่อยเปลี่ยน) และเปลี่ยนอีกทุกครั้งที่ `ShopLogo.refresh()`
+- ไอคอน: `manifest.json` ชี้ `api/v1/company/icon?size=192 / 512` / ไอคอนหน้าจอโฮม iPhone = `apple-touch-icon.png` ชื่อธรรมดาไม่มี `?` (Caddy ใน `home-server.sh` ส่งต่อให้ `/api/v1/company/icon?size=180` — เดิมชื่อนี้ได้หน้าเว็บ HTML กลับไป iPhone เลยทำไอคอนเป็นตัว C) / `web/favicon.png` = ไอคอนเริ่มต้น → แอปเปิดแล้ว `WebAppHelper.showShopIcons` เปลี่ยน favicon เป็นของร้าน (โหลดได้ก่อนค่อยเปลี่ยน) และเปลี่ยนอีกทุกครั้งที่ `ShopLogo.refresh()`
 
 ## 10. ภาษา (JSON + `.tr`)
 

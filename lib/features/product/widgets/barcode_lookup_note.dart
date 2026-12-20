@@ -6,10 +6,11 @@ import 'package:costbook/core/theme/app_colors.dart';
 import 'package:costbook/core/theme/app_sizes.dart';
 
 class BarcodeLookupNote extends StatelessWidget {
-  const BarcodeLookupNote({super.key, required this.status, this.errorCode = ''});
+  const BarcodeLookupNote({super.key, required this.status, this.errorCode = '', this.isFromWeb = false});
 
   final AppStatus status;
   final String errorCode;
+  final bool isFromWeb;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +42,7 @@ class BarcodeLookupNote extends StatelessWidget {
 
   String _message() {
     if (status == AppStatus.loading) return 'product.barcode_searching'.tr;
+    if (status == AppStatus.success && isFromWeb) return 'product.barcode_found_web'.tr;
     if (status == AppStatus.success) return 'product.barcode_found'.tr;
     return 'error.$errorCode'.tr;
   }

@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -135,8 +136,13 @@ class _ProductFormDialogState extends State<ProductFormDialog> {
   }
 
   void _onCodeScanned(String code) {
-    _codeController.text = code;
+    setState(() => _codeController.text = code);
     _lookUpBarcode(code);
+  }
+
+  // สินค้าที่ร้านทำเอง ไม่มีบาร์โค้ด → สร้างบาร์โค้ดของร้านให้ (บันทึกแล้วพิมพ์ป้ายได้ที่เมนู ⋮ ของสินค้า)
+  void _createShopCode() {
+    setState(() => _codeController.text = BarcodeUtil.newShopCode(Random()));
   }
 
   // ยังไม่มีชื่อสินค้า + เป็นเลขบาร์โค้ดสากล → หาชื่อจากฐานข้อมูลฟรีมากรอกให้ (แก้สินค้าที่มีชื่อแล้ว ไม่หา)
@@ -301,6 +307,7 @@ class _ProductFormDialogState extends State<ProductFormDialog> {
             label: 'product.code'.tr,
             hint: 'product.code_hint'.tr,
             controller: _codeController,
+            onChanged: (_) => setState(() {}),
             onSubmitted: _lookUpBarcode,
             suffix: BarcodeScanButton(onScanned: _onCodeScanned),
           ),
@@ -317,10 +324,35 @@ class _ProductFormDialogState extends State<ProductFormDialog> {
                   previous.barcodeStatus != current.barcodeStatus || previous.barcodeCode != current.barcodeCode,
           builder: (context, state) {
             if (_lookedUpCode.isEmpty || state.barcodeCode != _lookedUpCode) return const SizedBox.shrink();
-            return BarcodeLookupNote(status: state.barcodeStatus, errorCode: state.barcodeErrorCode);
+            return BarcodeLookupNote(
+              status: state.barcodeStatus,
+              errorCode: state.barcodeErrorCode,
+              isFromWeb: state.barcodeProduct?.isFromWeb ?? false,
+            );
           },
         ),
+        _shopCode(context),
       ],
+    );
+  }
+
+  // ช่องรหัสว่าง = ปุ่มสร้างบาร์โค้ดของร้าน / เป็นบาร์โค้ดของร้านแล้ว = บอกว่าใช้ได้แค่ในร้าน + พิมพ์ป้ายได้ที่ไหน
+  Widget _shopCode(BuildContext context) {
+    final code = _codeController.text.trim();
+    if (code.isEmpty) {
+      return Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          onPressed: _createShopCode,
+          icon: const Icon(Icons.auto_awesome_outlined),
+          label: Text('product.shop_code_create'.tr),
+        ),
+      );
+    }
+    if (!BarcodeUtil.isShopCode(code)) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSizes.spaceXSmall),
+      child: Text('product.shop_code_note'.tr, style: Theme.of(context).textTheme.bodySmall),
     );
   }
 

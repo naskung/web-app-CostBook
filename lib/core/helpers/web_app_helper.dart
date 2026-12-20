@@ -34,8 +34,9 @@ class WebAppHelper {
     await prefs.setBool(_dismissedKey, true);
   }
 
-  // version เปลี่ยนทุกครั้งที่เปลี่ยน / ลบโลโก้ (ShopLogo.refresh) → browser โหลดไอคอนใหม่
+  // favicon = โลโก้ร้าน / version เปลี่ยนทุกครั้งที่เปลี่ยน / ลบโลโก้ (ShopLogo.refresh) → browser โหลดใหม่
+  // (ไอคอนหน้าจอโฮม iPhone ใช้ apple-touch-icon.png ที่ home server ส่งต่อให้ API อยู่แล้ว ไม่ต้องเปลี่ยน)
   static void showShopIcons(int version) {
-    browser.setIcons(ApiConstants.companyIconUrl(64, version), ApiConstants.companyIconUrl(180, version));
+    browser.setFavicon(ApiConstants.companyIconUrl(64, version));
   }
 }

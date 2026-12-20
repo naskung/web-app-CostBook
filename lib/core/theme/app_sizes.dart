@@ -85,6 +85,10 @@ class AppSizes {
   static const double paperWidth = 794;
   static const double paperPadding = 48;
   static const double paperLogoSize = 72;
+  static const double paperHeight = 1123;
+  static const double labelSheetPadding = 24;
+  static const double labelPadding = 10;
+  static const double labelQuietZone = 14;
   static const double pdfPixelRatio = 3;
 
   static const double chartHeight = 240;

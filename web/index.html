@@ -25,9 +25,10 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="CostBook">
-  <link id="apple-icon" rel="apple-touch-icon" href="api/v1/company/icon?size=180">
+  <!-- home server (Caddy) ส่งชื่อนี้ต่อให้ API: โลโก้ร้าน / ไอคอนเริ่มต้น 180 × 180 — ใช้ชื่อไฟล์ธรรมดา ไม่มี ? ให้ iOS โหลดง่าย -->
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
-  <!-- ไอคอนเริ่มต้นของ CostBook — แอปเปิดแล้วเปลี่ยนเป็นโลโก้ร้านให้ (costbookWebApp.setIcons) -->
+  <!-- ไอคอนเริ่มต้นของ CostBook — แอปเปิดแล้วเปลี่ยนเป็นโลโก้ร้านให้ (costbookWebApp.setFavicon) -->
   <link id="favicon" rel="icon" type="image/png" href="favicon.png">
 
   <title>CostBook</title>
@@ -72,12 +73,11 @@
         if (/Safari/.test(agent)) return 'safari';
         return 'other';
       },
-      // ใช้โลโก้ร้านเป็น favicon / ไอคอน iPhone — โหลดได้ก่อนค่อยเปลี่ยน (API ล่ม = ใช้ไอคอนเริ่มต้นต่อ)
-      setIcons: function (faviconUrl, appleIconUrl) {
+      // ใช้โลโก้ร้านเป็น favicon — โหลดได้ก่อนค่อยเปลี่ยน (API ล่ม = ใช้ไอคอนเริ่มต้นต่อ)
+      setFavicon: function (faviconUrl) {
         var probe = new Image();
         probe.onload = function () {
           document.getElementById('favicon').href = faviconUrl;
-          document.getElementById('apple-icon').href = appleIconUrl;
         };
         probe.src = faviconUrl;
       },

@@ -1,7 +1,7 @@
 part of 'product_list_page.dart';
 
 // เมนู ⋮ ท้ายแถวสินค้า
-enum _RowAction { market, edit, delete }
+enum _RowAction { market, barcode, edit, delete }
 
 extension _ProductListPageExt on ProductListPage {
   Widget _toolbar(BuildContext context, ProductState state, List<ProductFieldModel> fields) {
@@ -303,7 +303,7 @@ extension _ProductListPageExt on ProductListPage {
     );
   }
 
-  // เมนู ⋮: เช็คราคาตลาด / แก้ไข / ลบ (ใช้ทั้งแถวตาราง และการ์ดบนมือถือ)
+  // เมนู ⋮: เช็คราคาตลาด / พิมพ์บาร์โค้ด (มีรหัสที่พิมพ์ได้) / แก้ไข / ลบ (ใช้ทั้งแถวตาราง และการ์ดบนมือถือ)
   Widget _menu(
     BuildContext context,
     ProductModel product,
@@ -317,6 +317,8 @@ extension _ProductListPageExt on ProductListPage {
       itemBuilder:
           (context) => [
             _menuItem(context, _RowAction.market, Icons.travel_explore, 'market.check_tooltip'.tr),
+            if (BarcodeUtil.canPrint(product.code))
+              _menuItem(context, _RowAction.barcode, Icons.print_outlined, 'product.barcode_print'.tr),
             _menuItem(context, _RowAction.edit, Icons.edit_outlined, 'common.edit'.tr),
             _menuItem(context, _RowAction.delete, Icons.delete_outline, 'common.delete'.tr, color: AppColors.danger),
           ],
@@ -357,6 +359,10 @@ extension _ProductListPageExt on ProductListPage {
   ) {
     if (action == _RowAction.market) {
       context.go(AppRoutes.marketPath(product.id));
+      return;
+    }
+    if (action == _RowAction.barcode) {
+      BarcodeLabelDialog.show(context, product);
       return;
     }
     if (action == _RowAction.edit) {

@@ -181,4 +181,34 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('common.edit'.tr), findsOneWidget);
   });
+
+  testWidgets('สินค้าที่มีรหัส: เมนู ⋮ มี "พิมพ์บาร์โค้ด" กดแล้วเปิดหน้าพิมพ์ป้าย / ไม่มีรหัส ไม่มีเมนูนี้', (
+    tester,
+  ) async {
+    const cookie = ProductModel(id: 'p4', name: 'คุกกี้เนยสด', code: '2000000000015', sellPrice: 35);
+    when(
+      () => productRepository.getProductPage(
+        query: any(named: 'query'),
+        categoryId: any(named: 'categoryId'),
+        kind: any(named: 'kind'),
+        onlyLow: any(named: 'onlyLow'),
+        offset: any(named: 'offset'),
+        limit: any(named: 'limit'),
+      ),
+    ).thenAnswer((_) async => [cookie, keychain]);
+    await pumpPage(tester);
+
+    await tester.tap(find.byIcon(Icons.more_vert).last);
+    await tester.pumpAndSettle();
+    expect(find.text('product.barcode_print'.tr), findsNothing);
+    await tester.tapAt(Offset.zero);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.more_vert).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('product.barcode_print'.tr));
+    await tester.pumpAndSettle();
+    expect(find.text('product.barcode_print_title'.tr), findsOneWidget);
+    expect(find.text('2000000000015'), findsWidgets);
+  });
 }

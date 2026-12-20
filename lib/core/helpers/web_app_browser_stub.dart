@@ -7,4 +7,4 @@ Future<bool> prompt() async => false;
 
 String browserName() => '';
 
-void setIcons(String faviconUrl, String appleIconUrl) {}
+void setFavicon(String faviconUrl) {}

@@ -18,10 +18,11 @@ void main() {
     expect(ApiConstants.companyIconUrl(64, 2), '${ApiConstants.baseUrl}/company/icon?size=64&v=2');
   });
 
-  test('web/index.html: favicon เริ่มต้นเป็นไอคอน CostBook แล้วแอปเปลี่ยนเป็นโลโก้ร้านให้ (setIcons)', () {
+  test('web/index.html: favicon เริ่มต้นเป็นไอคอน CostBook แล้วแอปเปลี่ยนเป็นโลโก้ร้านให้ (setFavicon)', () {
     final indexHtml = File('web/index.html').readAsStringSync();
     expect(indexHtml, contains('<link id="favicon" rel="icon" type="image/png" href="favicon.png">'));
-    expect(indexHtml, contains('setIcons: function'));
+    expect(indexHtml, contains('setFavicon: function'));
+    expect(indexHtml, contains('<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">'));
     expect(File('web/favicon.png').existsSync(), isTrue);
   });
 

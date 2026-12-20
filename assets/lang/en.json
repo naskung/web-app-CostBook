@@ -853,9 +853,9 @@
   "error.quotation_item_invalid": "Invalid item (quantity must be more than 0)",
   "error.quotation_discount_invalid": "Discount can't be negative or more than the items total",
   "error.quotation_already_cancelled": "This quotation is already cancelled",
-  "product.barcode_searching": "Looking up the barcode...",
+  "product.barcode_searching": "Looking up the barcode (free database → web search)...",
   "product.barcode_found": "Filled in from the barcode (Open Food Facts). Please check before saving.",
-  "error.barcode_not_found": "This barcode isn't in the free database. Please type the name.",
+  "error.barcode_not_found": "Couldn't find a name for this barcode. Please type it.",
   "error.barcode_lookup_failed": "Couldn't look up the barcode right now. Please type the name.",
   "error.barcode_invalid": "Not a standard barcode number",
   "product.out_of_stock": "Out of stock",
@@ -878,5 +878,11 @@
   "install.guide_mac_safari_title": "Mac (Safari)",
   "install.guide_mac_safari_steps": "1. Open the File menu\n2. Choose \"Add to Dock\"\n3. Click \"Add\" (needs macOS Sonoma 14 or later)",
   "install.guide_firefox_title": "Firefox on a computer",
-  "install.guide_firefox_steps": "Firefox on computers can't add web apps yet\n1. Open the same link in Chrome or Edge and follow the computer steps\n2. Or press Ctrl+D (Mac: ⌘D) to bookmark it"
+  "install.guide_firefox_steps": "Firefox on computers can't add web apps yet\n1. Open the same link in Chrome or Edge and follow the computer steps\n2. Or press Ctrl+D (Mac: ⌘D) to bookmark it",
+  "product.barcode_found_web": "Filled in from a web search (read by AI). Check it matches the product before saving.",
+  "product.shop_code_create": "Create shop barcode",
+  "product.shop_code_note": "Shop barcode (starts with 2) for use in this shop only, it never matches a regular product barcode. After saving, print labels from the product ⋮ menu → Print barcode",
+  "product.barcode_print": "Print barcode",
+  "product.barcode_print_title": "Print barcode labels",
+  "product.barcode_print_hint": "{count} labels per A4 sheet. Print on A4 sticker paper, or plain paper and cut along the lines, then stick them on the products to scan at checkout."
 }

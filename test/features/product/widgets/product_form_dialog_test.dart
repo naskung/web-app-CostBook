@@ -8,6 +8,7 @@ import 'package:mocktail/mocktail.dart';
 
 import 'package:costbook/core/constants/app_status.dart';
 import 'package:costbook/core/lang/app_lang.dart';
+import 'package:costbook/core/utils/barcode_util.dart';
 import 'package:costbook/core/theme/app_theme.dart';
 import 'package:costbook/features/product/bloc/product_bloc.dart';
 import 'package:costbook/features/product/models/barcode_product_model.dart';
@@ -212,6 +213,21 @@ void main() {
       expect(find.text('product.barcode_found'.tr), findsOneWidget);
     });
 
+    testWidgets('เจอจากการค้นเว็บ → กรอกชื่อให้ + เตือนให้ตรวจก่อนบันทึก', (tester) async {
+      final states = StreamController<ProductState>();
+      addTearDown(states.close);
+      await pumpForm(tester, const [], states: states.stream);
+
+      scanButton(tester).onScanned(code);
+      await tester.pump();
+      const fromWeb = BarcodeProductModel(code: code, name: 'น้ำดื่มเพียวไลฟ์', source: BarcodeProductModel.sourceWeb);
+      states.add(const ProductState(barcodeCode: code, barcodeStatus: AppStatus.success, barcodeProduct: fromWeb));
+      await tester.pump();
+      expect(textOf(tester, 'product.name'.tr), 'น้ำดื่มเพียวไลฟ์');
+      expect(find.text('product.barcode_found_web'.tr), findsOneWidget);
+      expect(find.text('product.barcode_found'.tr), findsNothing);
+    });
+
     testWidgets('ไม่เจอ → ขึ้นบอกให้กรอกเอง ชื่อยังว่าง', (tester) async {
       final states = StreamController<ProductState>();
       addTearDown(states.close);
@@ -249,6 +265,46 @@ void main() {
       await tester.pump();
       final event = verify(() => bloc.add(captureAny())).captured.last as ProductBarcodeLookupRequested;
       expect(event.code, code);
+    });
+  });
+
+  group('สร้างบาร์โค้ดของร้าน (สินค้าที่ทำเอง ไม่มีบาร์โค้ด)', () {
+    testWidgets('ช่องรหัสว่าง กดสร้าง → ได้บาร์โค้ดของร้าน + บอกว่าใช้ในร้าน / ปุ่มหายไป / ไม่ไปหาชื่อ', (
+      tester,
+    ) async {
+      final bloc = await pumpForm(tester, const []);
+      await tester.tap(find.text('product.shop_code_create'.tr));
+      await tester.pump();
+
+      final code = textOf(tester, 'product.code'.tr);
+      expect(BarcodeUtil.isShopCode(code), isTrue);
+      expect(BarcodeUtil.isEan13(code), isTrue);
+      expect(find.text('product.shop_code_note'.tr), findsOneWidget);
+      expect(find.text('product.shop_code_create'.tr), findsNothing);
+      verifyNever(() => bloc.add(any(that: isA<ProductBarcodeLookupRequested>())));
+    });
+
+    testWidgets('มีรหัสอยู่แล้ว ไม่มีปุ่มสร้าง / ลบรหัสออก ปุ่มกลับมา', (tester) async {
+      await pumpForm(tester, const [], product: const ProductModel(id: 'p1', name: 'คุกกี้', code: 'CF001'));
+      expect(find.text('product.shop_code_create'.tr), findsNothing);
+      expect(find.text('product.shop_code_note'.tr), findsNothing);
+
+      await tester.enterText(find.widgetWithText(AppTextField, 'product.code'.tr), '');
+      await tester.pump();
+      expect(find.text('product.shop_code_create'.tr), findsOneWidget);
+    });
+
+    testWidgets('กดสร้างแล้วบันทึก → ส่งรหัสที่สร้างไปด้วย', (tester) async {
+      final bloc = await pumpForm(tester, const []);
+      await tester.enterText(find.widgetWithText(AppTextField, 'product.name'.tr), 'คุกกี้เนยสด');
+      await tester.tap(find.text('product.shop_code_create'.tr));
+      await tester.pump();
+      await tester.tap(find.text('common.save'.tr));
+      await tester.pump();
+
+      final saved = verify(() => bloc.add(captureAny())).captured.last as ProductSaved;
+      expect(saved.product.code, textOf(tester, 'product.code'.tr));
+      expect(BarcodeUtil.isShopCode(saved.product.code), isTrue);
     });
   });
 }

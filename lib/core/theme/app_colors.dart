@@ -43,6 +43,7 @@ class AppColors {
   static const Color neutralSoft = Color(0x146B7280);
   static const Color info = Color(0xFF2A78D6);
   static const Color infoSoft = Color(0x1F2A78D6);
+  static const Color barcodeInk = Color(0xFF000000);
 
   static const Color chartIncome = Color(0xFF2A78D6);
   static const Color chartExpense = Color(0xFFEB6834);
